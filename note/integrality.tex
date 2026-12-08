@@ -1,0 +1,168 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{url}
+\usepackage[hidelinks,pdftitle={Arithmetic of the convergents of a continued fraction for 1/(pi-3)},pdfauthor={Maher EL HMISSI}]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+
+\title{Arithmetic of the convergents of the continued fraction\\
+$\displaystyle \frac{1}{\pi-3} = 7 + \cfrac{2}{31 + \cfrac{72}{69 + \cdots}}$}
+\author{Maher EL HMISSI\\[2pt]\small Paris, France \quad GitHub: \texttt{Maher75017}}
+\date{8 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $p_n/q_n$ be the convergents of the continued fraction with partial denominators $a(n) = 7n^2+17n+7$ and partial numerators $b(n) = 2n^2(2n-1)^2$, whose value is $1/(\pi-3)$ \cite{P}. We prove that the normalised numerators $\Pi_n = 4^n p_n/(2n+1)!$ are integers, as observed numerically in \cite{P}, and that the companion numbers $R_n = 4^n(3p_n+q_n)/(2n+1)!$, for which $R_n/\Pi_n \to \pi$, have denominators dividing $\operatorname{lcm}(1,3,5,\dots,2n+1)$. Both facts follow from the explicit generating functions of \cite{P}: each is a product of power series with integer coefficients, plus, for $R_n$, two arctangent series. We also give a closed formula for $\Pi_n$ as a finite sum of products of binomial coefficients.
+\end{abstract}
+
+\section{Statements}
+
+Put $p_{-1} = 1$, $p_0 = 7$, $q_{-1} = 0$, $q_0 = 1$ and, for $n \ge 1$, $y_n = a(n)y_{n-1} + b(n)y_{n-2}$ for $y = p$ and $y = q$. By \cite{P}, $p_n/q_n \to 1/(\pi-3)$. Let
+\[
+  \Pi_n = \frac{4^n p_n}{(2n+1)!}, \qquad Q_n = \frac{4^n q_n}{(2n+1)!}, \qquad R_n = 3\Pi_n + Q_n, \qquad d_n = \operatorname{lcm}(1, 3, 5, \dots, 2n+1).
+\]
+Then $\Pi_n/Q_n = p_n/q_n \to 1/(\pi-3)$, so $R_n/\Pi_n \to \pi$. The first values are
+\begin{gather*}
+  (\Pi_n)_{n\ge0} = 7,\ 146,\ 2082,\ 25244,\ 279530,\ 2920524,\ 29304212,\ \dots,\\
+  (R_n)_{n\ge0} = 22,\ \tfrac{1376}{3},\ \tfrac{32704}{5},\ \tfrac{8327168}{105},\ \dots
+\end{gather*}
+
+\begin{theorem}\label{thm:int}
+$\Pi_n \in \Z$ for every $n \ge 0$; that is, $(2n+1)!$ divides $4^n p_n$.
+\end{theorem}
+
+\begin{theorem}\label{thm:den}
+$d_n R_n \in \Z$ for every $n \ge 0$; equivalently, $d_n Q_n \in \Z$.
+\end{theorem}
+
+\begin{theorem}\label{thm:formula}
+For every $n \ge 0$,
+\[
+  \Pi_n = \sum_{i=0}^{3} c_i \sum_{\substack{j,k,l \ge 0\\ j+2k+l = n-i}} \binom{j+3}{3} 4^j \binom{2k}{k} \binom{n+l}{n} 2^l,
+  \qquad (c_0, c_1, c_2, c_3) = (7, 6, -24, -16).
+\]
+\end{theorem}
+
+Theorem~\ref{thm:formula} gives a second proof of Theorem~\ref{thm:int}, since every term is an integer. The pair $(\Pi_n, R_n)$ has the shape of Apéry's sequences: integer approximations $\Pi_n$, and rational approximations $R_n$ with denominators dividing a least common multiple. These statements are arithmetic facts about the convergents and say nothing new about the irrationality of $\pi$.
+
+\section{Integer power series}
+
+We work with formal power series in $z$; all the series below converge in $|z| < 1/8$, and identities between them are identities of analytic functions there. Let
+\[
+  s = \sqrt{1-8z}, \qquad v = \frac{1-s}{4}, \qquad C_m = \frac{1}{m+1}\binom{2m}{m} \ \text{(Catalan numbers)}.
+\]
+
+\begin{lemma}\label{lem:basic}
+\begin{enumerate}
+\item[(a)] $s = 1 - \sum_{n\ge1} 2^{n+1} C_{n-1} z^n$, \quad $\dfrac1s = \sum_{n\ge0} \binom{2n}{n} 2^n z^n$, \quad $v = \sum_{n\ge1} 2^{n-1} C_{n-1} z^n$. In particular $s$, $1/s$ and $v$ have integer coefficients, and $v(0) = 0$.
+\item[(b)] $z = v(1-2v)$, \quad $3 - s = 2(1+2v)$, \quad $1 + s = 2(1-2v)$, \quad $\dfrac{1-s}{3+s} = \dfrac{v}{1-v}$.
+\item[(c)] $(1-4y)^{-1/2} = \sum_{k\ge0} \binom{2k}{k} y^k$, and $\binom{2k}{k}$ is even for $k \ge 1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The binomial series give $\sqrt{1-4x} = 1 - 2\sum_{n\ge1} C_{n-1}x^n$ and $(1-4x)^{-1/2} = \sum \binom{2n}{n}x^n$; take $x = 2z$. Then $v = (1-s)/4$. (b) $s = 1 - 4v$, so $z = (1-s^2)/8 = (8v - 16v^2)/8$; the other three are direct. (c) The first is the binomial series; $\binom{2k}{k} = 2\binom{2k-1}{k-1}$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:int}}
+
+By \cite[Proposition~9]{P}, in $|z| < 1/8$,
+\[
+  \sum_{n\ge0} \Pi_n z^n = H_1(z) = \frac{9 + 6s - s^2}{2s^5}\, r_1, \qquad r_1 = \sqrt{\frac{3-s}{1+s}} \quad (r_1(0) = 1).
+\]
+First, $\frac12(9 + 6s - s^2) = \frac12(8 + 8z + 6s) = 4 + 4z + 3s$, using $s^2 = 1 - 8z$. Next, by Lemma~\ref{lem:basic}(b), $r_1^2 = (1+2v)/(1-2v) = (1+2v)^2/(1-4v^2)$. The series
+\[
+  \widetilde r_1 = (1+2v)\,(1-4v^2)^{-1/2} = (1+2v) \sum_{k\ge0} \binom{2k}{k} v^{2k}
+\]
+has the same square as $r_1$ and the same value $1$ at $z = 0$, so $r_1 = \widetilde r_1$. Therefore
+\begin{equation}\label{eq:factors}
+  \sum_{n\ge0} \Pi_n z^n = (4 + 4z + 3s)\cdot\Bigl(\frac1s\Bigr)^5\cdot(1 + 2v)\cdot\sum_{k\ge0} \binom{2k}{k} v^{2k}.
+\end{equation}
+By Lemma~\ref{lem:basic}(a), each factor has integer coefficients, and the inner sum is a power series because $v(0) = 0$. Hence $\Pi_n \in \Z$. \qed
+
+\begin{remark}
+Modulo $2$, every factor in \eqref{eq:factors} is congruent to $1$: the coefficients of $s - 1$ and of $1/s - 1$ are even, so $4 + 4z + 3s \equiv 3s \equiv 1$ and $1/s \equiv 1$; and $2v$ and $\binom{2k}{k}$ ($k \ge 1$) are even. Hence $\sum \Pi_n z^n \equiv 1 \pmod 2$: $\Pi_0 = 7$ is odd and $\Pi_n$ is even for every $n \ge 1$.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:formula}}
+
+By Lemma~\ref{lem:basic}(b), $v$ is the power series solution of $v = z\,\varphi(v)$ with $\varphi(v) = 1/(1-2v)$, and in terms of $v$ we have $s = 1 - 4v$, $4 + 4z + 3s = 7 - 8v - 8v^2$, $r_1 = \bigl((1+2v)/(1-2v)\bigr)^{1/2}$, so
+\[
+  \sum_{n\ge0}\Pi_n z^n = G(v), \qquad G(v) = (7 - 8v - 8v^2)(1-4v)^{-5}\Bigl(\frac{1+2v}{1-2v}\Bigr)^{1/2}.
+\]
+The Lagrange--Bürmann formula $[z^n]\,G(v) = \frac1n[v^{n-1}]\,G'(v)\varphi(v)^n$ ($n \ge 1$, see \cite[Appendix~A.6]{FS}) can be written $[z^n]\,G(v) = [v^n]\,G(v)\varphi(v)^n\bigl(1 - v\varphi'(v)/\varphi(v)\bigr)$, for all $n \ge 0$: write $G'\varphi^n = (G\varphi^n)' - G(\varphi^n)'$ and use $\frac1n[v^{n-1}](G\varphi^n)' = [v^n]\,G\varphi^n$ and $(\varphi^n)' = n\varphi^{n-1}\varphi'$; for $n = 0$ both sides are $G(0)$. With $1 - v\varphi'/\varphi = (1-4v)/(1-2v)$ this gives
+\[
+  \Pi_n = [v^n]\,(7 - 8v - 8v^2)(1+2v)\,(1-4v)^{-4}\,(1-4v^2)^{-1/2}\,(1-2v)^{-n-1},
+\]
+where we used $(1+2v)^{1/2}(1-2v)^{-1/2} = (1+2v)(1-4v^2)^{-1/2}$. Now $(7 - 8v - 8v^2)(1+2v) = 7 + 6v - 24v^2 - 16v^3$, $(1-4v)^{-4} = \sum_j \binom{j+3}{3}4^j v^j$, $(1-4v^2)^{-1/2} = \sum_k \binom{2k}{k} v^{2k}$ and $(1-2v)^{-n-1} = \sum_l \binom{n+l}{n} 2^l v^l$; collecting the coefficient of $v^n$ gives the formula. \qed
+
+\section{Proof of Theorem~\ref{thm:den}}
+
+Let $w = (1-s)/(3+s)$, $\Phi(x) = \arctan x + \dfrac{7x^3+15x}{7x^4+18x^2+3}$ and
+\[
+  E(w) = \frac{7+15w}{7+18w+3w^2} - \sum_{k\ge0} \frac{(-w)^k}{2k+1}.
+\]
+By \cite[Definitions~11 and~13, Proposition~17]{P},
+\[
+  \sum_{n\ge0} Q_n z^n = 4H_1\Bigl(\Phi(r_1) - \frac{3+\pi}{4}\Bigr) + \frac{2(s^2+6s-9)}{s^5}\,E(w),
+\]
+hence
+\begin{equation}\label{eq:R}
+  \sum_{n\ge0} R_n z^n = 3H_1 + \sum Q_n z^n = 4H_1\Bigl(\Phi(r_1) - \frac{\pi}{4}\Bigr) + \frac{2(s^2+6s-9)}{s^5}\,E(w).
+\end{equation}
+
+\paragraph{The arctangent of $r_1$.} Near $z = 0$, $r_1$ is close to $1$, and $\arctan x - \frac\pi4 = \arctan\frac{x-1}{x+1}$ for real $x > -1$; both sides being analytic near $z = 0$ and equal for small real $z$, $\arctan r_1 - \frac\pi4 = \arctan y_1$ with $y_1 = (r_1 - 1)/(r_1 + 1)$.
+
+\paragraph{The algebraic part.} Using $r_1^2 = (3-s)/(1+s)$ and, for the second fraction, $w = (1-s)/(3+s)$, a direct computation gives
+\[
+  \frac{7r_1^4 + 15r_1^2}{7r_1^4 + 18r_1^2 + 3} = \frac{(3-s)(9+2s)}{2(15-s^2)}, \qquad
+  \frac{7 + 15w}{7 + 18w + 3w^2} = \frac{(3+s)(9-2s)}{2(15-s^2)}
+\]
+(both denominators equal $8(15-s^2)$ divided by $(1+s)^2$, respectively $(3+s)^2$). With $4H_1 = 2(9+6s-s^2)s^{-5} r_1$ and $r_1(7r_1^3 + 15r_1) = 7r_1^4 + 15r_1^2$, the rational parts of \eqref{eq:R} add up to
+\[
+  \frac{f(s) - f(-s)}{s^5(15-s^2)}, \qquad f(s) = (9+6s-s^2)(3-s)(9+2s) = 243 + 135s - 63s^2 - 9s^3 + 2s^4,
+\]
+since $(s^2+6s-9)(3+s)(9-2s) = -f(-s)$. As $f(s) - f(-s) = 18s(15 - s^2)$, this is $18/s^4 = 18/(1-8z)^2$. (The factor $15 - s^2 = 2(7+4z)$, which carries the apparent singularity $z = -7/4$ of the differential equation in \cite{P}, cancels.) Therefore
+\begin{equation}\label{eq:Rsplit}
+  \sum_{n\ge0} R_n z^n = \frac{18}{(1-8z)^2} + 4H_1 \sum_{k\ge0} \frac{(-1)^k y_1^{2k+1}}{2k+1} + \frac{2(8 + 8z - 6s)}{s^5} \sum_{k\ge0} \frac{(-w)^k}{2k+1},
+\end{equation}
+where we wrote $-(s^2+6s-9) = 9 - 6s - s^2 = 8 + 8z - 6s$.
+
+\paragraph{Integrality.} By Theorem~\ref{thm:int}, $4H_1$ has integer coefficients, and so has $2(8+8z-6s)s^{-5}$. By the proof of Theorem~\ref{thm:int}, $r_1 = (1+2v)\sum\binom{2k}{k}v^{2k}$, and $2v$ and $\binom{2k}{k}$ ($k \ge 1$) are even, so $\rho = (r_1 - 1)/2$ has integer coefficients and $\rho(0) = 0$; hence $y_1 = \rho/(1+\rho)$ has integer coefficients and $y_1(0) = 0$. By Lemma~\ref{lem:basic}(b), $w = v/(1-v)$ also has integer coefficients and $w(0) = 0$. In the first sum of \eqref{eq:Rsplit}, $y_1^{2k+1}$ starts at $z^{2k+1}$, so the coefficient of $z^m$ involves only denominators $2k+1 \le m$; in the second, $w^k$ starts at $z^k$, so the coefficient of $z^m$ involves only $2k+1 \le 2m+1$. In both cases $d_m$ clears them, and $d_m \mid d_n$ for $m \le n$. Taking the coefficient of $z^n$ in \eqref{eq:Rsplit} gives $d_n R_n \in \Z$. Finally $d_n Q_n = d_n R_n - 3d_n\Pi_n \in \Z$. \qed
+
+\begin{remark}
+The bound is not sharp in general: among $0 \le n \le 1500$, the reduced denominator of $R_n$ equals $d_n$ only for $n = 0, 1, 3$ and $15$.
+\end{remark}
+
+\section{Computer verification}
+
+The checks below use exact integers and fractions, never $\pi$. They are made by the script \texttt{proof/check\_integrality.py} of the repository \cite{R}, in about half a minute.
+\begin{itemize}
+\item $(2n+1)! \mid 4^n p_n$ for $n \le 3000$, directly from the recurrence; $\Pi_n$ even for $1 \le n \le 3000$.
+\item The product \eqref{eq:factors} of integer series equals $\sum \Pi_n z^n$ up to $z^{500}$; the identity $\widetilde r_1^{\,2}(1+s) = 3 - s$ holds as series.
+\item The formula of Theorem~\ref{thm:formula} gives $\Pi_n$ for $n \le 200$.
+\item $d_n R_n \in \Z$ for $n \le 3000$; identity \eqref{eq:Rsplit} holds up to $z^{160}$.
+\end{itemize}
+
+\paragraph{Acknowledgements.} Computations and drafting were done with the help of Claude (Anthropic).
+
+\begin{thebibliography}{9}
+\bibitem{P} M.~EL HMISSI, \emph{A proof that $1/(\pi-3) = 7 + 2/(31 + 72/(69 + \cdots))$}, Zenodo, 2026, doi:10.5281/zenodo.24855297.
+\bibitem{FS} P.~Flajolet and R.~Sedgewick, \emph{Analytic Combinatorics}, Cambridge University Press, 2009.
+\bibitem{R} M.~EL HMISSI, \emph{new-theorem-1-over-pi-minus-3} (formerly \emph{gpu-pcf-conjectures}), \url{https://github.com/Maher75017/new-theorem-1-over-pi-minus-3}, Zenodo, 2026, doi:10.5281/zenodo.24485588 (all versions).
+\end{thebibliography}
+
+\end{document}

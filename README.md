@@ -12,6 +12,8 @@ DOI for all versions (always the latest): [10.5281/zenodo.24485588](https://doi.
 
 **A½ is proved (5 December 2026).** Henri Cohen's shift of A, 1/(5 − 4√2 · log(1 + √2)) = 69 + 288/(193 + 3200/(373 + ⋯)), is also a theorem, by the same method: see [below](#the-shifted-fraction-of-henri-cohen-proved-5-december-2026).
 
+**The normalised numerators are integers (8 December 2026).** Π(n) = 4ⁿ p(n)/(2n + 1)! = 7, 146, 2082, 25244, … are integers, and the companion numbers R(n) = 4ⁿ (3p(n) + q(n))/(2n + 1)!, with R(n)/Π(n) → π, have denominators dividing lcm(1, 3, 5, …, 2n + 1): see [Arithmetic of the convergents](#arithmetic-of-the-convergents-8-december-2026).
+
 Three polynomial continued fractions found by a GPU search, each matching a closed form to about 220 digits, and not found in the references and database we checked. All three are now proved.
 
 **Update (28 November 2026).** B and B' are now **proved**: they are the cases k = 2 and k = 3 of an infinite family that comes from Euler's continued fraction of a simple series (see [below](#update-b-and-b-are-proved-an-infinite-family)). A, for 1/(π − 3), does not have this structure; it was proved on 4 December 2026 by another method (see [below](#proof-of-a-4-december-2026)). Question on MathOverflow: [Are these continued fractions known?](https://mathoverflow.net/questions/518279)
@@ -53,7 +55,7 @@ The checks are in [proof/](proof/):
 - `check_direct_L3.py`: L₃F = 0 directly, without the factorisation;
 - `check_numerics.py`: branches (numerical integration) and the two constants, computed from the sequences alone (needs scipy).
 
-Observed but not needed for the proof: Π(n) = 7, 146, 2082, 25244, … are integers (checked for n ≤ 400). The computations and part of the analysis were done with the help of Claude (Anthropic).
+Not needed for the proof, but proved since: Π(n) = 7, 146, 2082, 25244, … are integers (see [Arithmetic of the convergents](#arithmetic-of-the-convergents-8-december-2026)). The computations and part of the analysis were done with the help of Claude (Anthropic).
 
 ## Update: B and B' are proved (an infinite family)
 
@@ -87,6 +89,20 @@ In short (s = √(1 − 8z), κ = 5 − 4√2 · log(1 + √2)):
 3. At z = 1/8, the difference between the two generating functions, Q − κP, is even in s: the whole (1 − 8z)^(−5/2) term of Q is κ times that of P. Singularity analysis gives p(n)/q(n) → 1/κ.
 
 [proof/check_A_half.py](proof/check_A_half.py) (SymPy, about 10 s) checks every identity of the note in exact arithmetic, including a second route without variation of constants and the exact series for n < 60, and adds numerical checks (912 digits at n = 1000, branches, growth constants): 45 checks.
+
+## Arithmetic of the convergents (8 December 2026)
+
+The normalised numerators of A are integers, as observed in the proof, and this is now proved too. Note: [note/EL_HMISSI_integrality.pdf](note/EL_HMISSI_integrality.pdf) (4 pages, LaTeX source [note/integrality.tex](note/integrality.tex)); French version: [note/EL_HMISSI_integrality_fr.pdf](note/EL_HMISSI_integrality_fr.pdf) ([note/integrality_fr.tex](note/integrality_fr.tex)).
+
+With Π(n) = 4ⁿ p(n)/(2n + 1)!, R(n) = 4ⁿ (3p(n) + q(n))/(2n + 1)! (so R(n)/Π(n) → π) and d(n) = lcm(1, 3, 5, …, 2n + 1):
+
+1. **Π(n) is an integer** for every n: 7, 146, 2082, 25244, 279530, … With s = √(1 − 8z) and v = (1 − s)/4, the generating function of the proof of A is the product (4 + 4z + 3s) · (1/s)⁵ · (1 + 2v) · Σ C(2k, k) v^(2k), and each factor has integer coefficients. Moreover Π(n) is even for n ≥ 1.
+2. **An explicit formula**, by Lagrange inversion: Π(n) = Σ c(i) C(j + 3, 3) 4ʲ C(2k, k) C(n + l, n) 2ˡ, over i ≤ 3 and j + 2k + l = n − i, with (c(0), …, c(3)) = (7, 6, −24, −16).
+3. **d(n) R(n) is an integer** for every n. The generating function of R(n) is 18/(1 − 8z)² plus two arctangent series whose only denominators are odd numbers 2k + 1 ≤ 2n + 1.
+
+This is the shape of Apéry's sequences (integers Π(n), and R(n) with denominators dividing an lcm). It says nothing new about the irrationality of π, which is classical.
+
+[proof/check_integrality.py](proof/check_integrality.py) (plain Python, about 30 s) checks the three statements in exact arithmetic: Π(n) integer and even for n ≤ 3000, the product of integer series up to z⁵⁰⁰, the formula for n ≤ 200, d(n) R(n) integer for n ≤ 3000.
 
 ## Figures
 
@@ -149,6 +165,7 @@ python3 check_series.py          # exact series, n <= 44
 python3 check_direct_L3.py       # L3 F = 0 directly
 python3 check_numerics.py        # branches and constants (scipy, mpmath)
 python3 check_A_half.py          # proof of A-half (SymPy), ~10 s
+python3 check_integrality.py     # Pi(n) are integers, ~30 s
 cd ..
 python3 figures/make_figures.py  # the four figures, a few seconds
 cd search
@@ -176,6 +193,7 @@ Run 3 needs `-DA3N=41 -DA2N=64 -DA1N=41 -DA0N=12` at compile time. Script messag
 - **5 December 2026**: the proof of A also gets its own Zenodo record, as a preprint with both PDFs ([10.5281/zenodo.24855297](https://doi.org/10.5281/zenodo.24855297)).
 - **5 December 2026**: [figures](#figures) of the generating functions, the convergence and the prime factors, and a diagram of the proof.
 - **5 December 2026**: the repository is renamed `new-theorem-1-over-pi-minus-3` (formerly `gpu-pcf-conjectures`), since every formula in it is now a theorem. Old links redirect here; the DOIs do not change.
+- **8 December 2026**: the normalised numerators Π(n) of A are proved to be integers, with an explicit formula, and the denominators of R(n) = 4ⁿ (3p(n) + q(n))/(2n + 1)! divide lcm(1, 3, 5, …, 2n + 1). Version 2.2.0, with the note in English and French ([note/](note/)) and its checks ([proof/check_integrality.py](proof/check_integrality.py)).
 
 ## How to cite
 

@@ -12,6 +12,8 @@ DOI de toutes les versions (toujours la dernière) : [10.5281/zenodo.24485588](h
 
 **A½ est démontrée (5 décembre 2026).** Le décalage de A proposé par Henri Cohen, 1/(5 − 4√2 · log(1 + √2)) = 69 + 288/(193 + 3200/(373 + ⋯)), est aussi un théorème, par la même méthode : voir [plus bas](#la-fraction-décalée-dhenri-cohen-démontrée-le-5-décembre-2026).
 
+**Les numérateurs normalisés sont des entiers (8 décembre 2026).** Π(n) = 4ⁿ p(n)/(2n + 1)! = 7, 146, 2082, 25244, … sont des entiers, et les nombres associés R(n) = 4ⁿ (3p(n) + q(n))/(2n + 1)!, avec R(n)/Π(n) → π, ont des dénominateurs qui divisent ppcm(1, 3, 5, …, 2n + 1) : voir [Arithmétique des réduites](#arithmétique-des-réduites-8-décembre-2026).
+
 Trois fractions continues polynomiales trouvées par une recherche sur GPU. Chacune coïncide avec une forme close sur environ 220 chiffres, et aucune ne figure dans les références et la base de données que nous avons consultées. Les trois sont maintenant démontrées.
 
 **Mise à jour (28 novembre 2026).** B et B' sont maintenant **démontrées** : ce sont les cas k = 2 et k = 3 d'une famille infinie qui vient de la fraction continue d'Euler d'une série simple (voir [plus bas](#mise-à-jour--b-et-b-sont-démontrées-une-famille-infinie)). A, pour 1/(π − 3), n'a pas cette structure ; elle a été démontrée le 4 décembre 2026 par une autre méthode (voir [plus bas](#démonstration-de-a-4-décembre-2026)). Question sur MathOverflow : [Are these continued fractions known?](https://mathoverflow.net/questions/518279)
@@ -53,7 +55,7 @@ Les vérifications sont dans [proof/](proof/) :
 - `check_direct_L3.py` : L₃F = 0 directement, sans la factorisation ;
 - `check_numerics.py` : les branches (intégration numérique) et les deux constantes, calculées à partir des seules suites (besoin de scipy).
 
-Observé, mais pas utilisé dans la démonstration : Π(n) = 7, 146, 2082, 25244, … sont des entiers (vérifié pour n ≤ 400). Les calculs et une partie de l'analyse ont été faits avec l'aide de Claude (Anthropic).
+Pas utilisé dans la démonstration, mais démontré depuis : Π(n) = 7, 146, 2082, 25244, … sont des entiers (voir [Arithmétique des réduites](#arithmétique-des-réduites-8-décembre-2026)). Les calculs et une partie de l'analyse ont été faits avec l'aide de Claude (Anthropic).
 
 ## Mise à jour : B et B' sont démontrées (une famille infinie)
 
@@ -87,6 +89,20 @@ En bref (s = √(1 − 8z), κ = 5 − 4√2 · log(1 + √2)) :
 3. En z = 1/8, la différence des deux séries génératrices, Q − κP, est paire en s : tout le terme en (1 − 8z)^(−5/2) de Q vaut κ fois celui de P. L'analyse de singularité donne p(n)/q(n) → 1/κ.
 
 [proof/check_A_half.py](proof/check_A_half.py) (SymPy, environ 10 s) vérifie chaque identité de la note en arithmétique exacte, y compris par une seconde voie sans variation des constantes et par les séries exactes pour n < 60, et ajoute des contrôles numériques (912 chiffres à n = 1000, branches, constantes de croissance) : 45 vérifications. Ses messages sont en anglais.
+
+## Arithmétique des réduites (8 décembre 2026)
+
+Les numérateurs normalisés de A sont des entiers, comme observé dans la démonstration, et c'est maintenant démontré aussi. Note : [note/EL_HMISSI_integrality_fr.pdf](note/EL_HMISSI_integrality_fr.pdf) (4 pages, source [note/integrality_fr.tex](note/integrality_fr.tex)) ; version anglaise : [note/EL_HMISSI_integrality.pdf](note/EL_HMISSI_integrality.pdf) ([note/integrality.tex](note/integrality.tex)).
+
+Avec Π(n) = 4ⁿ p(n)/(2n + 1)!, R(n) = 4ⁿ (3p(n) + q(n))/(2n + 1)! (donc R(n)/Π(n) → π) et d(n) = ppcm(1, 3, 5, …, 2n + 1) :
+
+1. **Π(n) est un entier** pour tout n : 7, 146, 2082, 25244, 279530, … Avec s = √(1 − 8z) et v = (1 − s)/4, la série génératrice de la démonstration de A est le produit (4 + 4z + 3s) · (1/s)⁵ · (1 + 2v) · Σ C(2k, k) v^(2k), et chaque facteur est à coefficients entiers. De plus, Π(n) est pair pour n ≥ 1.
+2. **Une formule explicite**, par inversion de Lagrange : Π(n) = Σ c(i) C(j + 3, 3) 4ʲ C(2k, k) C(n + l, n) 2ˡ, sur i ≤ 3 et j + 2k + l = n − i, avec (c(0), …, c(3)) = (7, 6, −24, −16).
+3. **d(n) R(n) est un entier** pour tout n. La série génératrice de R(n) est 18/(1 − 8z)² plus deux séries d'arc-tangente dont les seuls dénominateurs sont des nombres impairs 2k + 1 ≤ 2n + 1.
+
+C'est la forme des suites d'Apéry (des entiers Π(n), et des R(n) dont les dénominateurs divisent un ppcm). Cela ne dit rien de nouveau sur l'irrationalité de π, qui est classique.
+
+[proof/check_integrality.py](proof/check_integrality.py) (Python seul, environ 30 s) vérifie les trois énoncés en arithmétique exacte : Π(n) entier et pair pour n ≤ 3000, le produit de séries entières jusqu'à z⁵⁰⁰, la formule pour n ≤ 200, d(n) R(n) entier pour n ≤ 3000. Ses messages sont en anglais.
 
 ## Figures
 
@@ -149,6 +165,7 @@ Les commandes sont dans [README.md](README.md). Les messages des scripts sont en
 - **5 décembre 2026** : la démonstration de A a aussi sa propre fiche Zenodo, comme prépublication avec les deux PDF ([10.5281/zenodo.24855297](https://doi.org/10.5281/zenodo.24855297)).
 - **5 décembre 2026** : [figures](#figures) des séries génératrices, de la convergence et des facteurs premiers, et un schéma de la démonstration.
 - **5 décembre 2026** : le dépôt est renommé `new-theorem-1-over-pi-minus-3` (anciennement `gpu-pcf-conjectures`), puisque toutes ses formules sont maintenant des théorèmes. Les anciens liens redirigent ici ; les DOI ne changent pas.
+- **8 décembre 2026** : les numérateurs normalisés Π(n) de A sont démontrés entiers, avec une formule explicite, et les dénominateurs de R(n) = 4ⁿ (3p(n) + q(n))/(2n + 1)! divisent ppcm(1, 3, 5, …, 2n + 1). Version 2.2.0, avec la note en anglais et en français ([note/](note/)) et ses vérifications ([proof/check_integrality.py](proof/check_integrality.py)).
 
 ## Comment citer
 
