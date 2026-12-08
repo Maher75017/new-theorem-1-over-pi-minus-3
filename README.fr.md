@@ -106,9 +106,9 @@ C'est la forme des suites d'Apéry (des entiers Π(n), et des R(n) dont les dén
 
 ## Figures
 
-Le fonctionnement des démonstrations de A et A½ :
+Le fonctionnement des démonstrations de A et A½, et, à gauche, le résultat annexe du 8 décembre 2026 (les nombres 4ⁿ p(n)/(2n + 1)! sont entiers, voir [plus haut](#arithmétique-des-réduites-8-décembre-2026)) :
 
-![Fonctionnement des démonstrations de A et A½](figures/fig0_proof_diagram.png)
+![Fonctionnement des démonstrations de A et A½, et le résultat annexe : 4ⁿ p(n)/(2n + 1)! est entier](figures/fig0_proof_diagram.png)
 
 Les figures sont légendées en anglais.
 

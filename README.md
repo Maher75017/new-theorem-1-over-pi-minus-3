@@ -106,9 +106,9 @@ This is the shape of Apéry's sequences (integers Π(n), and R(n) with denominat
 
 ## Figures
 
-How the proofs of A and A½ work:
+How the proofs of A and A½ work, and, on the left, the side result of 8 December 2026 (the numbers 4ⁿ p(n)/(2n + 1)! are integers, see [above](#arithmetic-of-the-convergents-8-december-2026)):
 
-![How the proofs of A and A½ work](figures/fig0_proof_diagram.png)
+![How the proofs of A and A½ work, and the side result: 4ⁿ p(n)/(2n + 1)! is an integer](figures/fig0_proof_diagram.png)
 
 ![Figure 1](figures/fig1_generating_function_3d.png)
 

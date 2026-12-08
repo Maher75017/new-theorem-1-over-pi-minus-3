@@ -83,12 +83,13 @@ def gen_a_half(z):
 
 
 def fig_diagram():
-    """Figure 0: the steps of the proofs of A and A½."""
-    fig = plt.figure(figsize=(7.2, 5.2))
+    """Figure 0: the steps of the proofs of A and A½, and a side result."""
+    fig = plt.figure(figsize=(9.36, 5.2))
     ax = fig.add_axes((0, 0, 1, 1))
-    ax.set_xlim(0, 10)
+    ax.set_xlim(0, 13)
     ax.set_ylim(0, 10)
     ax.axis("off")
+    shift = 3  # the main column is moved right to make room for the side box
     boxes = {  # key: (x centre, y centre, width, text)
         "rec": (5, 9.0, 6.4, "p(n), q(n): the three-term recurrence"),
         "norm": (5, 7.55, 8.6, "Normalise:   A: 4ⁿ p(n) / (2n+1)!     "
@@ -105,6 +106,8 @@ def fig_diagram():
         "lim": (5, 1.15, 8.6, "A:  p(n)/q(n) → 1/(π − 3)          "
                 "A½:  p(n)/q(n) → 1/(5 − 4√2 log(1+√2))"),
     }
+    boxes = {k: (xc + shift, yc, w, text)
+             for k, (xc, yc, w, text) in boxes.items()}
     height = {"rec": 0.75, "norm": 0.75, "lim": 0.8}
     for key, (xc, yc, w, text) in boxes.items():
         h = height.get(key, 1.05)
@@ -126,8 +129,25 @@ def fig_diagram():
         ax.annotate("", xy=(xb, yb + 0.03), xytext=(xa, ya - 0.03),
                     arrowprops=dict(arrowstyle="-|>", color="#555555",
                                     lw=1.1, shrinkA=0, shrinkB=0))
-    ax.text(0.2, 9.85, "How the proofs of A and A½ work", fontsize=10.5,
-            va="top")
+    # side result for A (note/EL_HMISSI_integrality.pdf, 8 December 2026)
+    xs, ys, ws, hs = 1.8, 2.55, 3.35, 2.2
+    ax.add_patch(FancyBboxPatch(
+        (xs - ws / 2, ys - hs / 2), ws, hs,
+        boxstyle="round,pad=0.02,rounding_size=0.15",
+        fc="#dbe8f5", ec=COLORS["A"], lw=1.3, ls="--"))
+    ax.text(xs, ys + 0.33, "Side result for A (8 Dec 2026):\n"
+            "the same algebraic function is a\nproduct of 4 power series "
+            "with\ninteger coefficients", ha="center", va="center",
+            fontsize=9, linespacing=1.35)
+    ax.text(xs, ys - 0.7, "4ⁿ p(n)/(2n+1)! is an integer",
+            ha="center", va="center", fontsize=9.5, fontweight="bold")
+    xa = boxes["num"][0] - boxes["num"][2] / 2 + 0.5
+    ya = boxes["num"][1] - 1.05 / 2
+    ax.annotate("", xy=(xs + 0.4, ys + hs / 2 + 0.03), xytext=(xa, ya - 0.03),
+                arrowprops=dict(arrowstyle="-|>", color="#555555", lw=1.1,
+                                ls="--", shrinkA=0, shrinkB=0))
+    ax.text(0.2, 9.85, "How the proofs of A and A½ work, and a side result",
+            fontsize=10.5, va="top")
     add_credit(fig, y=0.02)
     return fig
 
