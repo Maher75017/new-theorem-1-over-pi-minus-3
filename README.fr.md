@@ -104,6 +104,10 @@ C'est la forme des suites d'Apéry (des entiers Π(n), et des R(n) dont les dén
 
 [proof/check_integrality.py](proof/check_integrality.py) (Python seul, environ 30 s) vérifie les trois énoncés en arithmétique exacte : Π(n) entier et pair pour n ≤ 3000, le produit de séries entières jusqu'à z⁵⁰⁰, la formule pour n ≤ 200, d(n) R(n) entier pour n ≤ 3000. Ses messages sont en anglais.
 
+**Même chose pour A½ (8 décembre 2026).** Pour la fraction décalée, 4ⁿ p(n − 1)/(2n)! = 1, 138, 9070, 470708, … est un entier : avec σ = √(1 − 32z) et T = Σ C(n − 1) 8ⁿ zⁿ (C = nombres de Catalan), sa série génératrice est (4 + 16z − 3σ) · (1/σ)⁵ · √(1 − T) · √(1 − T/2), là encore un produit de séries entières à coefficients entiers. Le même programme le vérifie (n ≤ 1500), ainsi que l'analogue de l'énoncé 3, observé mais pas encore démontré : ppcm(1, 3, …, 2n + 1) · 4ⁿ (5p(n − 1) − q(n − 1))/(2n)! est un entier (n ≤ 1500).
+
+**Une seule équation pour A et A½.** L'opérateur de la démonstration de A½ est celui de la démonstration de A conjugué par z^(1/2) : M₂Y = 2 z^(1/2) L₂(z^(−1/2) Y). Les numérateurs de A½ viennent donc des solutions de l'équation de A d'exposant −1/2 en z = 0 : K = ½ z^(1/2) H₁ et P = −½ z^(1/2) H₂. [proof/check_conjugation.py](proof/check_conjugation.py) (SymPy, quelques secondes) le vérifie exactement.
+
 ## Figures
 
 Le fonctionnement des démonstrations de A et A½, et, à gauche, le résultat annexe du 8 décembre 2026 (les nombres 4ⁿ p(n)/(2n + 1)! sont entiers, voir [plus haut](#arithmétique-des-réduites-8-décembre-2026)) :
@@ -166,6 +170,7 @@ Les commandes sont dans [README.md](README.md). Les messages des scripts sont en
 - **5 décembre 2026** : [figures](#figures) des séries génératrices, de la convergence et des facteurs premiers, et un schéma de la démonstration.
 - **5 décembre 2026** : le dépôt est renommé `new-theorem-1-over-pi-minus-3` (anciennement `gpu-pcf-conjectures`), puisque toutes ses formules sont maintenant des théorèmes. Les anciens liens redirigent ici ; les DOI ne changent pas.
 - **8 décembre 2026** : les numérateurs normalisés Π(n) de A sont démontrés entiers, avec une formule explicite, et les dénominateurs de R(n) = 4ⁿ (3p(n) + q(n))/(2n + 1)! divisent ppcm(1, 3, 5, …, 2n + 1). Version 2.2.0 ([10.5281/zenodo.24971100](https://doi.org/10.5281/zenodo.24971100)), avec la note en anglais et en français ([note/](note/)) et ses vérifications ([proof/check_integrality.py](proof/check_integrality.py)).
+- **8 décembre 2026** : pour A½ aussi, 4ⁿ p(n − 1)/(2n)! est un entier, et l'opérateur de A½ est celui de A conjugué par z^(1/2) (vérifications : [proof/check_integrality.py](proof/check_integrality.py), [proof/check_conjugation.py](proof/check_conjugation.py)).
 
 ## Comment citer
 

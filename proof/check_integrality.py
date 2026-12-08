@@ -96,3 +96,46 @@ K2 = mul([2*(8 - 6*s[0]), 2*(8 - 6*s[1])] + [-12*x for x in s[2:]], S5)
 A4 = mul([4*x for x in H1], atan_y1); B2 = mul(K2, T)
 rhs = [18*(n + 1)*8**n + A4[n] + B2[n] for n in range(N + 1)]
 print(f"Theorem 2 identity for sum R_n z^n, n <= {N}:", all(rhs[n] == R[n] for n in range(N + 1)))
+
+# --- A-half (the shift of A suggested by H. Cohen): a(n) = 28n^2 + 96n + 69, b(n) = 32n^2(2n+1)^2 ---
+# Claim: X_n = 4^n p_{n-1}/(2n)! is an integer (n >= 0, p_{-1} = 1), because its generating function
+#   sum X_n z^n = (4 + 16z - 3 sigma) sigma^-5 sqrt(1 - T) sqrt(1 - T/2),  sigma = sqrt(1-32z), T = sum C_{n-1} 8^n z^n,
+# is a product of power series with integer coefficients.
+ah = lambda n: 28*n*n + 96*n + 69
+bh = lambda n: 32*n*n*(2*n + 1)**2
+NH = 1500
+pp, p, qp, q = 1, 69, 0, 1
+ph, qh = [1, 69], [0, 1]                      # index n holds p_{n-1}, q_{n-1}
+for n in range(1, NH):
+    pp, p = p, ah(n)*p + bh(n)*pp
+    qp, q = q, ah(n)*q + bh(n)*qp
+    ph.append(p); qh.append(q)
+X = [Fr(4**n * ph[n], factorial(2*n)) for n in range(NH + 1)]
+print(f"A-half: 4^n p_(n-1)/(2n)! integer for n <= {NH}:", all(x.denominator == 1 for x in X), [int(x) for x in X[:5]])
+N = 300
+def sqrt1m4(y):                               # sqrt(1-4y) = 1 - 2 sum C_{k-1} y^k for y = O(z) with integer coefficients
+    out, pw = [1] + [0]*N, [1] + [0]*N
+    for k in range(1, N + 1):
+        pw = mul(pw, y)
+        if not any(pw):
+            break
+        out = [o - 2*cat(k - 1)*x for o, x in zip(out, pw)]
+    return out
+T8 = [0] + [cat(n - 1)*8**n for n in range(1, N + 1)]
+sig = [1] + [-2*x for x in T8[1:]]
+inv_sig = [comb(2*n, n)*8**n for n in range(N + 1)]
+assert mul(sig, sig) == [1, -32] + [0]*(N - 1) and mul(sig, inv_sig) == [1] + [0]*N
+S5h = inv_sig
+for _ in range(4):
+    S5h = mul(S5h, inv_sig)
+genh = mul(mul(mul([4 - 3*sig[0], 16 - 3*sig[1]] + [-3*x for x in sig[2:]], S5h),
+               sqrt1m4([x // 4 for x in T8])), sqrt1m4([x // 8 for x in T8]))
+print(f"A-half: product of four integer series == 4^n p_(n-1)/(2n)! up to z^{N}:", all(genh[n] == X[n] for n in range(N + 1)))
+# Observation (not proved here): the companion numbers 4^n (5 p_{n-1} - q_{n-1})/(2n)!, whose ratio to X_n tends to
+# 4 sqrt2 log(1+sqrt2), have denominators dividing lcm(1, 3, 5, ..., 2n+1).
+Y = [Fr(4**n * (5*ph[n] - qh[n]), factorial(2*n)) for n in range(NH + 1)]
+d, ok_obs = 1, True
+for n in range(NH + 1):
+    d = lcm(d, 2*n + 1)
+    ok_obs &= (d * Y[n]).denominator == 1
+print(f"A-half (observation): lcm(1,3,...,2n+1) * 4^n (5p_(n-1) - q_(n-1))/(2n)! integer for n <= {NH}:", ok_obs)

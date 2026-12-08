@@ -104,6 +104,10 @@ This is the shape of Apéry's sequences (integers Π(n), and R(n) with denominat
 
 [proof/check_integrality.py](proof/check_integrality.py) (plain Python, about 30 s) checks the three statements in exact arithmetic: Π(n) integer and even for n ≤ 3000, the product of integer series up to z⁵⁰⁰, the formula for n ≤ 200, d(n) R(n) integer for n ≤ 3000.
 
+**The same holds for A½ (8 December 2026).** For the shifted fraction, 4ⁿ p(n − 1)/(2n)! = 1, 138, 9070, 470708, … is an integer: with σ = √(1 − 32z) and T = Σ C(n − 1) 8ⁿ zⁿ (C = Catalan numbers), its generating function is (4 + 16z − 3σ) · (1/σ)⁵ · √(1 − T) · √(1 − T/2), again a product of power series with integer coefficients. The same script checks it (n ≤ 1500), and also the analogue of statement 3, observed but not yet proved: lcm(1, 3, …, 2n + 1) · 4ⁿ (5p(n − 1) − q(n − 1))/(2n)! is an integer (n ≤ 1500).
+
+**One equation for A and A½.** The operator of the proof of A½ is the one of the proof of A conjugated by z^(1/2): M₂Y = 2 z^(1/2) L₂(z^(−1/2) Y). So the numerators of A½ come from the solutions of the equation of A with exponent −1/2 at z = 0: K = ½ z^(1/2) H₁ and P = −½ z^(1/2) H₂. [proof/check_conjugation.py](proof/check_conjugation.py) (SymPy, a few seconds) checks this exactly.
+
 ## Figures
 
 How the proofs of A and A½ work, and, on the left, the side result of 8 December 2026 (the numbers 4ⁿ p(n)/(2n + 1)! are integers, see [above](#arithmetic-of-the-convergents-8-december-2026)):
@@ -166,6 +170,7 @@ python3 check_direct_L3.py       # L3 F = 0 directly
 python3 check_numerics.py        # branches and constants (scipy, mpmath)
 python3 check_A_half.py          # proof of A-half (SymPy), ~10 s
 python3 check_integrality.py     # Pi(n) are integers, ~30 s
+python3 check_conjugation.py     # A-half from A by z^(1/2), seconds
 cd ..
 python3 figures/make_figures.py  # the four figures, a few seconds
 cd search
@@ -194,6 +199,7 @@ Run 3 needs `-DA3N=41 -DA2N=64 -DA1N=41 -DA0N=12` at compile time. Script messag
 - **5 December 2026**: [figures](#figures) of the generating functions, the convergence and the prime factors, and a diagram of the proof.
 - **5 December 2026**: the repository is renamed `new-theorem-1-over-pi-minus-3` (formerly `gpu-pcf-conjectures`), since every formula in it is now a theorem. Old links redirect here; the DOIs do not change.
 - **8 December 2026**: the normalised numerators Π(n) of A are proved to be integers, with an explicit formula, and the denominators of R(n) = 4ⁿ (3p(n) + q(n))/(2n + 1)! divide lcm(1, 3, 5, …, 2n + 1). Version 2.2.0 ([10.5281/zenodo.24971100](https://doi.org/10.5281/zenodo.24971100)), with the note in English and French ([note/](note/)) and its checks ([proof/check_integrality.py](proof/check_integrality.py)).
+- **8 December 2026**: for A½ too, 4ⁿ p(n − 1)/(2n)! is an integer, and the operator of A½ is the one of A conjugated by z^(1/2) (checks: [proof/check_integrality.py](proof/check_integrality.py), [proof/check_conjugation.py](proof/check_conjugation.py)).
 
 ## How to cite
 
