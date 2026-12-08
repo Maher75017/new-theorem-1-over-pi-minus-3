@@ -6,13 +6,13 @@ Website, with a live demo of the convergence: [maher75017.github.io](https://mah
 
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24485588-blue.svg)](https://doi.org/10.5281/zenodo.24485588)
 
-DOI for all versions (always the latest): [10.5281/zenodo.24485588](https://doi.org/10.5281/zenodo.24485588). Version 2.1.0 (proof of A½): [10.5281/zenodo.24855092](https://doi.org/10.5281/zenodo.24855092). Version 2.0.0 (proof of A): [10.5281/zenodo.24847539](https://doi.org/10.5281/zenodo.24847539). Version 1.3.1: [10.5281/zenodo.24840622](https://doi.org/10.5281/zenodo.24840622). Version 1.3.0: [10.5281/zenodo.24839169](https://doi.org/10.5281/zenodo.24839169). Version 1.2.0: [10.5281/zenodo.24644845](https://doi.org/10.5281/zenodo.24644845). Version 1.1.0: [10.5281/zenodo.24633640](https://doi.org/10.5281/zenodo.24633640). Version 1.0.0: [10.5281/zenodo.24485589](https://doi.org/10.5281/zenodo.24485589).
+DOI for all versions (always the latest): [10.5281/zenodo.24485588](https://doi.org/10.5281/zenodo.24485588). Version 2.2.0 (Π(n) are integers): [10.5281/zenodo.24971100](https://doi.org/10.5281/zenodo.24971100). Version 2.1.0 (proof of A½): [10.5281/zenodo.24855092](https://doi.org/10.5281/zenodo.24855092). Version 2.0.0 (proof of A): [10.5281/zenodo.24847539](https://doi.org/10.5281/zenodo.24847539). Version 1.3.1: [10.5281/zenodo.24840622](https://doi.org/10.5281/zenodo.24840622). Version 1.3.0: [10.5281/zenodo.24839169](https://doi.org/10.5281/zenodo.24839169). Version 1.2.0: [10.5281/zenodo.24644845](https://doi.org/10.5281/zenodo.24644845). Version 1.1.0: [10.5281/zenodo.24633640](https://doi.org/10.5281/zenodo.24633640). Version 1.0.0: [10.5281/zenodo.24485589](https://doi.org/10.5281/zenodo.24485589).
 
 **A is proved (4 December 2026).** 1/(π − 3) = 7 + 2/(31 + 72/(69 + 450/(121 + ⋯))) is now a theorem: see [Proof of A](#proof-of-a-4-december-2026). The proof also has its own record, as a preprint: [10.5281/zenodo.24855297](https://doi.org/10.5281/zenodo.24855297).
 
 **A½ is proved (5 December 2026).** Henri Cohen's shift of A, 1/(5 − 4√2 · log(1 + √2)) = 69 + 288/(193 + 3200/(373 + ⋯)), is also a theorem, by the same method: see [below](#the-shifted-fraction-of-henri-cohen-proved-5-december-2026).
 
-**The normalised numerators are integers (8 December 2026).** Π(n) = 4ⁿ p(n)/(2n + 1)! = 7, 146, 2082, 25244, … are integers, and the companion numbers R(n) = 4ⁿ (3p(n) + q(n))/(2n + 1)!, with R(n)/Π(n) → π, have denominators dividing lcm(1, 3, 5, …, 2n + 1): see [Arithmetic of the convergents](#arithmetic-of-the-convergents-8-december-2026).
+**The normalised numerators are integers (8 December 2026).** Π(n) = 4ⁿ p(n)/(2n + 1)! = 7, 146, 2082, 25244, … are integers, and the companion numbers R(n) = 4ⁿ (3p(n) + q(n))/(2n + 1)!, with R(n)/Π(n) → π, have denominators dividing lcm(1, 3, 5, …, 2n + 1): see [Arithmetic of the convergents](#arithmetic-of-the-convergents-8-december-2026) (version 2.2.0, [10.5281/zenodo.24971100](https://doi.org/10.5281/zenodo.24971100)).
 
 Three polynomial continued fractions found by a GPU search, each matching a closed form to about 220 digits, and not found in the references and database we checked. All three are now proved.
 
@@ -193,7 +193,7 @@ Run 3 needs `-DA3N=41 -DA2N=64 -DA1N=41 -DA0N=12` at compile time. Script messag
 - **5 December 2026**: the proof of A also gets its own Zenodo record, as a preprint with both PDFs ([10.5281/zenodo.24855297](https://doi.org/10.5281/zenodo.24855297)).
 - **5 December 2026**: [figures](#figures) of the generating functions, the convergence and the prime factors, and a diagram of the proof.
 - **5 December 2026**: the repository is renamed `new-theorem-1-over-pi-minus-3` (formerly `gpu-pcf-conjectures`), since every formula in it is now a theorem. Old links redirect here; the DOIs do not change.
-- **8 December 2026**: the normalised numerators Π(n) of A are proved to be integers, with an explicit formula, and the denominators of R(n) = 4ⁿ (3p(n) + q(n))/(2n + 1)! divide lcm(1, 3, 5, …, 2n + 1). Version 2.2.0, with the note in English and French ([note/](note/)) and its checks ([proof/check_integrality.py](proof/check_integrality.py)).
+- **8 December 2026**: the normalised numerators Π(n) of A are proved to be integers, with an explicit formula, and the denominators of R(n) = 4ⁿ (3p(n) + q(n))/(2n + 1)! divide lcm(1, 3, 5, …, 2n + 1). Version 2.2.0 ([10.5281/zenodo.24971100](https://doi.org/10.5281/zenodo.24971100)), with the note in English and French ([note/](note/)) and its checks ([proof/check_integrality.py](proof/check_integrality.py)).
 
 ## How to cite
 

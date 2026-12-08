@@ -6,13 +6,13 @@ Site web, avec un curseur interactif qui montre la convergence : [maher75017.git
 
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24485588-blue.svg)](https://doi.org/10.5281/zenodo.24485588)
 
-DOI de toutes les versions (toujours la dernière) : [10.5281/zenodo.24485588](https://doi.org/10.5281/zenodo.24485588). Version 2.1.0 (démonstration de A½) : [10.5281/zenodo.24855092](https://doi.org/10.5281/zenodo.24855092). Version 2.0.0 (démonstration de A) : [10.5281/zenodo.24847539](https://doi.org/10.5281/zenodo.24847539). Version 1.3.1 : [10.5281/zenodo.24840622](https://doi.org/10.5281/zenodo.24840622). Version 1.3.0 : [10.5281/zenodo.24839169](https://doi.org/10.5281/zenodo.24839169). Version 1.2.0 : [10.5281/zenodo.24644845](https://doi.org/10.5281/zenodo.24644845). Version 1.1.0 : [10.5281/zenodo.24633640](https://doi.org/10.5281/zenodo.24633640). Version 1.0.0 : [10.5281/zenodo.24485589](https://doi.org/10.5281/zenodo.24485589).
+DOI de toutes les versions (toujours la dernière) : [10.5281/zenodo.24485588](https://doi.org/10.5281/zenodo.24485588). Version 2.2.0 (les Π(n) sont entiers) : [10.5281/zenodo.24971100](https://doi.org/10.5281/zenodo.24971100). Version 2.1.0 (démonstration de A½) : [10.5281/zenodo.24855092](https://doi.org/10.5281/zenodo.24855092). Version 2.0.0 (démonstration de A) : [10.5281/zenodo.24847539](https://doi.org/10.5281/zenodo.24847539). Version 1.3.1 : [10.5281/zenodo.24840622](https://doi.org/10.5281/zenodo.24840622). Version 1.3.0 : [10.5281/zenodo.24839169](https://doi.org/10.5281/zenodo.24839169). Version 1.2.0 : [10.5281/zenodo.24644845](https://doi.org/10.5281/zenodo.24644845). Version 1.1.0 : [10.5281/zenodo.24633640](https://doi.org/10.5281/zenodo.24633640). Version 1.0.0 : [10.5281/zenodo.24485589](https://doi.org/10.5281/zenodo.24485589).
 
 **A est démontrée (4 décembre 2026).** 1/(π − 3) = 7 + 2/(31 + 72/(69 + 450/(121 + ⋯))) est désormais un théorème : voir [Démonstration de A](#démonstration-de-a-4-décembre-2026). La démonstration a aussi sa propre fiche, comme prépublication : [10.5281/zenodo.24855297](https://doi.org/10.5281/zenodo.24855297).
 
 **A½ est démontrée (5 décembre 2026).** Le décalage de A proposé par Henri Cohen, 1/(5 − 4√2 · log(1 + √2)) = 69 + 288/(193 + 3200/(373 + ⋯)), est aussi un théorème, par la même méthode : voir [plus bas](#la-fraction-décalée-dhenri-cohen-démontrée-le-5-décembre-2026).
 
-**Les numérateurs normalisés sont des entiers (8 décembre 2026).** Π(n) = 4ⁿ p(n)/(2n + 1)! = 7, 146, 2082, 25244, … sont des entiers, et les nombres associés R(n) = 4ⁿ (3p(n) + q(n))/(2n + 1)!, avec R(n)/Π(n) → π, ont des dénominateurs qui divisent ppcm(1, 3, 5, …, 2n + 1) : voir [Arithmétique des réduites](#arithmétique-des-réduites-8-décembre-2026).
+**Les numérateurs normalisés sont des entiers (8 décembre 2026).** Π(n) = 4ⁿ p(n)/(2n + 1)! = 7, 146, 2082, 25244, … sont des entiers, et les nombres associés R(n) = 4ⁿ (3p(n) + q(n))/(2n + 1)!, avec R(n)/Π(n) → π, ont des dénominateurs qui divisent ppcm(1, 3, 5, …, 2n + 1) : voir [Arithmétique des réduites](#arithmétique-des-réduites-8-décembre-2026) (version 2.2.0, [10.5281/zenodo.24971100](https://doi.org/10.5281/zenodo.24971100)).
 
 Trois fractions continues polynomiales trouvées par une recherche sur GPU. Chacune coïncide avec une forme close sur environ 220 chiffres, et aucune ne figure dans les références et la base de données que nous avons consultées. Les trois sont maintenant démontrées.
 
@@ -165,7 +165,7 @@ Les commandes sont dans [README.md](README.md). Les messages des scripts sont en
 - **5 décembre 2026** : la démonstration de A a aussi sa propre fiche Zenodo, comme prépublication avec les deux PDF ([10.5281/zenodo.24855297](https://doi.org/10.5281/zenodo.24855297)).
 - **5 décembre 2026** : [figures](#figures) des séries génératrices, de la convergence et des facteurs premiers, et un schéma de la démonstration.
 - **5 décembre 2026** : le dépôt est renommé `new-theorem-1-over-pi-minus-3` (anciennement `gpu-pcf-conjectures`), puisque toutes ses formules sont maintenant des théorèmes. Les anciens liens redirigent ici ; les DOI ne changent pas.
-- **8 décembre 2026** : les numérateurs normalisés Π(n) de A sont démontrés entiers, avec une formule explicite, et les dénominateurs de R(n) = 4ⁿ (3p(n) + q(n))/(2n + 1)! divisent ppcm(1, 3, 5, …, 2n + 1). Version 2.2.0, avec la note en anglais et en français ([note/](note/)) et ses vérifications ([proof/check_integrality.py](proof/check_integrality.py)).
+- **8 décembre 2026** : les numérateurs normalisés Π(n) de A sont démontrés entiers, avec une formule explicite, et les dénominateurs de R(n) = 4ⁿ (3p(n) + q(n))/(2n + 1)! divisent ppcm(1, 3, 5, …, 2n + 1). Version 2.2.0 ([10.5281/zenodo.24971100](https://doi.org/10.5281/zenodo.24971100)), avec la note en anglais et en français ([note/](note/)) et ses vérifications ([proof/check_integrality.py](proof/check_integrality.py)).
 
 ## Comment citer
 
