@@ -4,6 +4,8 @@ Formule trouvée par une recherche sur GPU, puis démontrée. Dépôt `new-theor
 
 Site web, avec un curseur interactif qui montre la convergence : [elhmissi.fr](https://elhmissi.fr). Contact : [contact@elhmissi.fr](mailto:contact@elhmissi.fr).
 
+Dans l'OEIS depuis le 11 décembre 2026 : [A403214](https://oeis.org/A403214) (numérateurs) et [A403215](https://oeis.org/A403215) (dénominateurs) des réduites.
+
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24485588-blue.svg)](https://doi.org/10.5281/zenodo.24485588)
 
 DOI de toutes les versions (toujours la dernière) : [10.5281/zenodo.24485588](https://doi.org/10.5281/zenodo.24485588). Version 2.2.0 (les Π(n) sont entiers) : [10.5281/zenodo.24971100](https://doi.org/10.5281/zenodo.24971100). Version 2.1.0 (démonstration de A½) : [10.5281/zenodo.24855092](https://doi.org/10.5281/zenodo.24855092). Version 2.0.0 (démonstration de A) : [10.5281/zenodo.24847539](https://doi.org/10.5281/zenodo.24847539). Version 1.3.1 : [10.5281/zenodo.24840622](https://doi.org/10.5281/zenodo.24840622). Version 1.3.0 : [10.5281/zenodo.24839169](https://doi.org/10.5281/zenodo.24839169). Version 1.2.0 : [10.5281/zenodo.24644845](https://doi.org/10.5281/zenodo.24644845). Version 1.1.0 : [10.5281/zenodo.24633640](https://doi.org/10.5281/zenodo.24633640). Version 1.0.0 : [10.5281/zenodo.24485589](https://doi.org/10.5281/zenodo.24485589).

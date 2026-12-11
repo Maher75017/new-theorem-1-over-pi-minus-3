@@ -4,6 +4,8 @@ Found by a GPU search, then proved. Repository `new-theorem-1-over-pi-minus-3`, 
 
 Website, with a live demo of the convergence: [elhmissi.fr](https://elhmissi.fr). Contact: [contact@elhmissi.fr](mailto:contact@elhmissi.fr).
 
+In the OEIS since 11 December 2026: [A403214](https://oeis.org/A403214) (numerators) and [A403215](https://oeis.org/A403215) (denominators) of the convergents.
+
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24485588-blue.svg)](https://doi.org/10.5281/zenodo.24485588)
 
 DOI for all versions (always the latest): [10.5281/zenodo.24485588](https://doi.org/10.5281/zenodo.24485588). Version 2.2.0 (Π(n) are integers): [10.5281/zenodo.24971100](https://doi.org/10.5281/zenodo.24971100). Version 2.1.0 (proof of A½): [10.5281/zenodo.24855092](https://doi.org/10.5281/zenodo.24855092). Version 2.0.0 (proof of A): [10.5281/zenodo.24847539](https://doi.org/10.5281/zenodo.24847539). Version 1.3.1: [10.5281/zenodo.24840622](https://doi.org/10.5281/zenodo.24840622). Version 1.3.0: [10.5281/zenodo.24839169](https://doi.org/10.5281/zenodo.24839169). Version 1.2.0: [10.5281/zenodo.24644845](https://doi.org/10.5281/zenodo.24644845). Version 1.1.0: [10.5281/zenodo.24633640](https://doi.org/10.5281/zenodo.24633640). Version 1.0.0: [10.5281/zenodo.24485589](https://doi.org/10.5281/zenodo.24485589).
