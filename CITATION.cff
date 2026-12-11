@@ -1,9 +1,10 @@
 cff-version: 1.2.0
 message: "If you use these results or this code, please cite it as below."
-title: "gpu-pcf-conjectures: three continued fractions found by GPU search, all three proved"
+title: "new-theorem-1-over-pi-minus-3: three continued fractions found by GPU search, all three proved"
 authors:
   - family-names: "EL HMISSI"
     given-names: "Maher"
+    orcid: "https://orcid.org/0009-0004-5529-1789"
 version: "2.2.0"
 doi: "10.5281/zenodo.24485588"
 date-released: "2026-12-08"
