@@ -2,7 +2,7 @@
 
 Found by a GPU search, then proved. Repository `new-theorem-1-over-pi-minus-3`, formerly `gpu-pcf-conjectures` (renamed on 5 December 2026; old links redirect here).
 
-Website, with a live demo of the convergence: [elhmissi.fr](https://elhmissi.fr). Contact: [contact@elhmissi.fr](mailto:contact@elhmissi.fr).
+Website, with a live demo of the convergence: [elhmissi.fr](https://elhmissi.fr). Contact: [contact@elhmissi.fr](mailto:contact@elhmissi.fr). ORCID: [0009-0004-5529-1789](https://orcid.org/0009-0004-5529-1789).
 
 In the OEIS since 11 December 2026: [A403214](https://oeis.org/A403214) (numerators) and [A403215](https://oeis.org/A403215) (denominators) of the convergents.
 
